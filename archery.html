@@ -4,12 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pawn Storm Archery</title>
-    <script type="module" crossorigin src="./assets/archery-0VYPaGCa.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-BnjqEdNw.js">
+    <script type="module" crossorigin src="./assets/archery-D3td-Aub.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-Dyde0nl-.js">
     <link rel="modulepreload" crossorigin href="./assets/boardResize-DINu_122.js">
     <link rel="modulepreload" crossorigin href="./assets/boardTheme-Bzb3pBAh.js">
-    <link rel="modulepreload" crossorigin href="./assets/prompt-BEpEtU9b.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-BFxr6kj5.css">
+    <link rel="modulepreload" crossorigin href="./assets/sounds-DctLc8dp.js">
+    <link rel="modulepreload" crossorigin href="./assets/synth-BZHha8kN.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-DMR2nC9K.css">
   </head>
   <body>
     <main class="app archery-page">
@@ -22,14 +23,23 @@
         (the ring turns gold) flies through every piece in its path. Don't let anything reach rank 1!
       </p>
       <div class="archery-hud" aria-live="polite">
-        <span>Level <strong id="archery-level">1</strong></span>
-        <span>Score <strong id="archery-score">0</strong></span>
-        <span>Best <strong id="archery-best">0</strong></span>
-        <span>Lives <strong id="archery-lives" class="archery-lives"></strong></span>
-        <span>Streak <strong id="archery-streak">0</strong> <em id="archery-multiplier" class="archery-multiplier"></em></span>
-        <span>Coins <strong id="archery-coins" class="archery-coins">0</strong></span>
-        <button id="archery-pause" type="button">Pause</button>
-        <button id="archery-how-to" type="button">Show tutorial</button>
+        <div class="archery-stat">
+          <span>Level <strong id="archery-level">1</strong></span>
+          <span class="archery-bar" aria-hidden="true"><span id="archery-level-bar"></span></span>
+        </div>
+        <div class="archery-stat"><span>Score <strong id="archery-score">0</strong></span></div>
+        <div class="archery-stat"><span>Best <strong id="archery-best">0</strong></span></div>
+        <div class="archery-stat"><span>Lives <strong id="archery-lives" class="archery-lives" role="img"></strong></span></div>
+        <div class="archery-stat" id="archery-streak-stat" data-multiplier="1">
+          <span>Streak <strong id="archery-streak">0</strong> <em id="archery-multiplier" class="archery-multiplier"></em></span>
+          <span class="archery-bar" aria-hidden="true"><span id="archery-streak-bar"></span></span>
+        </div>
+        <div class="archery-stat"><span>Coins <strong id="archery-coins" class="archery-coins">0</strong></span></div>
+        <div class="archery-hud-buttons">
+          <button id="archery-pause" type="button">Pause</button>
+          <button id="archery-sound" type="button" aria-pressed="true">Sound on</button>
+          <button id="archery-how-to" type="button">Show tutorial</button>
+        </div>
       </div>
       <div id="archery-tutorial" class="archery-tutorial" role="status" hidden>
         <span id="archery-tutorial-step" class="archery-tutorial-step"></span>
@@ -46,7 +56,7 @@
         </section>
       </div>
       <p class="hint">
-        Mouse or finger: aim, hold, release. Keyboard: aim with the mouse, hold Space to draw, 1–4 to buy. P pauses.<br />
+        Mouse or finger: aim, hold, release. Keyboard: aim with the mouse, hold Space to draw, 1–4 to buy. P pauses, M turns sound on or off.<br />
         Drag the board's bottom-right corner to resize it (the game waits while you drag); double-click it to reset.<br />
         Hits in a row build a streak: ×2 points from 5, ×3 from 10, ×4 from 20. A miss or a breach resets it.<br />
         After each shot the bow reloads (the white bar under the rook); a draw only starts charging once it's ready.<br />
