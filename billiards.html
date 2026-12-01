@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Billiards</title>
-    <script type="module" crossorigin src="./assets/billiards-CPIOfLfs.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-B2OtrW_D.js">
+    <script type="module" crossorigin src="./assets/billiards-Spp-vMk7.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-BnjqEdNw.js">
     <link rel="modulepreload" crossorigin href="./assets/prompt-BEpEtU9b.js">
     <link rel="modulepreload" crossorigin href="./assets/sounds-DctLc8dp.js">
-    <link rel="modulepreload" crossorigin href="./assets/poolSounds-CwWDwTEW.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-yuKTcEZz.css">
+    <link rel="modulepreload" crossorigin href="./assets/poolSounds-CnOkb2mM.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-BFxr6kj5.css">
   </head>
   <body>
     <main class="app billiards-page">
@@ -23,6 +23,7 @@
             <option value="chess">Chess Pool</option>
           </select>
         </label>
+        <button id="tutorial-start" class="primary" type="button">Tutorial</button>
         <label data-mode="chess" hidden>
           Opponent
           <select id="billiards-opponent">
@@ -40,7 +41,19 @@
         side's pieces into the pockets. Their King goes last, like the 8-ball: once all their other pieces are sunk,
         sink the King on a later shot to win. Sink it early (or sink your own King) and you lose.
       </p>
-      <div class="archery-hud billiards-hud">
+      <section id="tutorial-panel" class="tutorial-panel" aria-label="Tutorial" hidden>
+        <div class="tutorial-text">
+          <strong id="tutorial-title"></strong>
+          <p id="tutorial-instructions"></p>
+          <p id="tutorial-message" class="tutorial-message" aria-live="polite"></p>
+        </div>
+        <div class="tutorial-buttons">
+          <button id="tutorial-retry" type="button">Reset balls</button>
+          <button id="tutorial-skip" type="button">Skip lesson</button>
+          <button id="tutorial-exit" type="button">Exit tutorial</button>
+        </div>
+      </section>
+      <div id="billiards-hud" class="archery-hud billiards-hud">
         <span id="billiards-player-0" class="billiards-player"
           ><strong id="billiards-name-0">Player 1</strong> <em id="billiards-group-0"></em
         ></span>
@@ -51,9 +64,33 @@
         <button id="billiards-sound" type="button" aria-pressed="true">Sound on</button>
         <button id="billiards-new-game" type="button">New game</button>
       </div>
-      <div id="billiards-table" class="billiards-table">
-        <canvas id="billiards-canvas" aria-label="Pool table: press behind the white ball, pull back and let go to shoot"></canvas>
+      <div class="billiards-play">
+        <div id="billiards-table" class="billiards-table">
+          <canvas id="billiards-canvas" aria-label="Pool table: press behind the white ball, pull back and let go to shoot"></canvas>
+        </div>
+        <div class="spin-control">
+          <strong>Spin</strong>
+          <div
+            id="spin-pad"
+            class="spin-pad"
+            role="slider"
+            tabindex="0"
+            aria-label="Spin: where the cue hits the white ball. Arrow keys move it."
+            aria-valuemin="-100"
+            aria-valuemax="100"
+            title="Drag the red dot to choose where the cue hits the white ball"
+          >
+            <span id="spin-dot" class="spin-dot"></span>
+          </div>
+          <span id="spin-label" class="spin-label" aria-live="polite"></span>
+          <button id="spin-center" type="button">Center</button>
+        </div>
       </div>
+      <p class="hint">
+        Spin: before you shoot, drag the red dot on the Spin ball. Top makes the white ball follow on after a hit,
+        bottom makes it draw back, and left or right makes it kick that way off a cushion. It goes back to the center
+        after every shot.
+      </p>
       <p class="hint" data-mode="eight">
         Press behind the white ball and pull back, away from where you want it to go, then let go. The farther you
         pull, the harder the shot. The dotted line shows where the white ball will hit, the yellow line where the
