@@ -4,18 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pass-and-Play Chess</title>
-    <script type="module" crossorigin src="./assets/main-7TUN3DB2.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-QA8VCSXn.js">
+    <script type="module" crossorigin src="./assets/main-Cai6ZzO3.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-BZwyn1_M.js">
     <link rel="modulepreload" crossorigin href="./assets/game-BwX6zp-I.js">
     <link rel="modulepreload" crossorigin href="./assets/savedGames-BiBIwYpj.js">
-    <link rel="modulepreload" crossorigin href="./assets/board-BDyjiUKi.js">
+    <link rel="modulepreload" crossorigin href="./assets/board-Dx2JOs36.js">
     <link rel="modulepreload" crossorigin href="./assets/boardResize-DHHpjsQC.js">
-    <link rel="modulepreload" crossorigin href="./assets/boardTheme-Bzb3pBAh.js">
+    <link rel="modulepreload" crossorigin href="./assets/boardTheme-B-duvtz7.js">
     <link rel="modulepreload" crossorigin href="./assets/clock-CCob1xvT.js">
     <link rel="modulepreload" crossorigin href="./assets/moveList-DKNW5YrF.js">
     <link rel="modulepreload" crossorigin href="./assets/prompt-BEpEtU9b.js">
     <link rel="modulepreload" crossorigin href="./assets/synth-CnKmyjlG.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-DHyakUxQ.css">
+    <link rel="stylesheet" crossorigin href="./assets/theme-CEKAmUNV.css">
   </head>
   <body>
     <main class="app">
@@ -40,15 +40,10 @@
         <a class="button-link" href="chess-kickoff.html" title="Each turn: a chess move, then a flick at the ball, on one clock">Chess + Kickoff</a>
         <a class="button-link" href="billiards.html" title="Two-player 8-ball pool on one device">Billiards</a>
         <button id="sound-toggle" type="button" aria-pressed="true" title="Turn move sounds on or off">Sound on</button>
-        <button id="rage" type="button" title="Destroy the board, just for show (press X)">💢 Rage (X)</button>
         <a id="account-link" class="button-link" href="account.html">Sign in</a>
         <label>
           Board
           <select id="board-theme"></select>
-        </label>
-        <label title="What chess pieces leave behind when they move">
-          Trail
-          <select id="trail"></select>
         </label>
         <label>
           Background
@@ -141,6 +136,13 @@
             <span class="clock-time"></span>
           </div>
         </div>
+        <aside class="panel effects-panel" aria-label="Themes and effects">
+          <fieldset id="theme-choices"><legend>Theme</legend></fieldset>
+          <fieldset id="trail-choices"><legend>Trail</legend></fieldset>
+          <fieldset id="rage-choices"><legend>Rage effect</legend></fieldset>
+          <button id="rage" class="rage-unleash" type="button"
+            title="Just for show: the clock pauses and the game carries on after">💢 Unleash (X)</button>
+        </aside>
         <aside class="panel game-moves" aria-label="Moves">
           <h2>Moves</h2>
           <ol id="move-list" class="move-list"></ol>
@@ -151,7 +153,7 @@
         Click a piece then a highlighted square, or drag it.<br />
         Right-click a square to highlight it, or right-drag to draw an arrow.<br />
         Each clock has buttons to ask for a takeback, offer a draw, resign, or give that player 15 seconds.<br />
-        Had enough? Press X to take it out on the board.
+        Had enough? Pick a rage effect and press X to take it out on the board.
       </p>
     </main>
   </body>
