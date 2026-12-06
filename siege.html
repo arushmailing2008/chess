@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Archery: Long Siege</title>
-    <script type="module" crossorigin src="./assets/siege-B8jl579x.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-BfOa8y96.js">
+    <script type="module" crossorigin src="./assets/siege-BQjIBRyB.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-CE0JJsWe.js">
     <link rel="modulepreload" crossorigin href="./assets/boardResize-DHHpjsQC.js">
-    <link rel="modulepreload" crossorigin href="./assets/boardTheme-nh5o36MW.js">
+    <link rel="modulepreload" crossorigin href="./assets/boardTheme-CULUgCXm.js">
     <link rel="modulepreload" crossorigin href="./assets/synth-CnKmyjlG.js">
-    <link rel="modulepreload" crossorigin href="./assets/archerySounds-Ckg_r_iw.js">
+    <link rel="modulepreload" crossorigin href="./assets/archerySounds-Cp3zyyDT.js">
     <link rel="modulepreload" crossorigin href="./assets/fullscreen-CER4FTKs.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-DFXlFAJ_.css">
+    <link rel="stylesheet" crossorigin href="./assets/theme-CwJfo-Hr.css">
   </head>
   <body>
     <main class="app archery-page siege-page">
@@ -21,8 +21,8 @@
         <h1>Archery: Long Siege</h1>
       </header>
       <p class="variant-rules">
-        A bigger castle and a much longer siege. Slide your rook along the wall, hold to draw and let go to shoot. Every few seconds you
-        hold out is a new level; can you reach level 100?
+        A bigger castle and a much longer siege. Slide your rook along the wall, hold to draw and let go to shoot. Every piece you down
+        earns gold for walls, guards, archer towers and more. Every few seconds you hold out is a new level: how far can you get?
       </p>
       <div id="siege-stage" class="archery-stage">
         <div class="archery-hud" aria-live="polite">
@@ -32,6 +32,7 @@
           </div>
           <div class="archery-stat"><span>Time <strong id="siege-time">0:00</strong></span></div>
           <div class="archery-stat"><span>Score <strong id="siege-score">0</strong></span></div>
+          <div class="archery-stat"><span>Gold <strong id="siege-gold" class="siege-gold">0</strong></span></div>
           <div class="archery-stat"><span>Best <strong id="siege-best">–</strong></span></div>
           <div class="archery-stat siege-lives-stat">
             <span>Lives <strong id="siege-lives" class="archery-lives" role="img"></strong></span>
@@ -45,6 +46,7 @@
           </div>
           <div class="archery-hud-buttons">
             <button id="siege-pause" type="button">Pause</button>
+            <button id="siege-shop-pause" type="button" aria-pressed="false">Shop pause (B)</button>
             <button id="siege-sound" type="button" aria-pressed="true">Sound on</button>
             <button id="siege-fullscreen" type="button" aria-pressed="false">Full screen</button>
           </div>
@@ -59,29 +61,40 @@
               <button id="siege-right" type="button" aria-label="Slide the rook right">Slide ▶</button>
             </div>
           </div>
-          <section class="archery-upgrades" aria-label="Upgrades">
-            <h2>Your arrows</h2>
-            <ol id="siege-upgrade-list" class="archery-upgrade-list"></ol>
-            <p id="siege-next-reward" class="archery-next-reward"></p>
-            <h2>The storm</h2>
-            <ul class="siege-enemy-list">
-              <li><img src="./pieces/bp.svg" alt="" /> Pawn: steps straight down</li>
-              <li><img src="./pieces/bn.svg" alt="" /> Knight (level 5): jumps in L-shapes</li>
-              <li><img src="./pieces/bb.svg" alt="" /> Bishop (level 12): zig-zags</li>
-              <li><img src="./pieces/br.svg" alt="" /> Rook (level 20): takes 2 hits</li>
-              <li><img src="./pieces/bq.svg" alt="" /> Queen (every 10th level): takes 3 hits, costs 2 hearts</li>
-            </ul>
-          </section>
+          <div class="siege-side">
+            <section class="siege-shop" aria-label="Shop">
+              <h2>Shop</h2>
+              <p id="siege-shop-hint" class="siege-shop-hint" aria-live="polite"></p>
+              <div id="siege-shop-list" class="siege-shop-list"></div>
+            </section>
+            <section class="archery-upgrades" aria-label="Upgrades">
+              <h2>Your arrows</h2>
+              <ol id="siege-upgrade-list" class="archery-upgrade-list"></ol>
+              <p id="siege-next-reward" class="archery-next-reward"></p>
+              <h2>The storm</h2>
+              <ul class="siege-enemy-list">
+                <li><img src="./pieces/bp.svg" alt="" /> Pawn: steps straight down</li>
+                <li><img src="./pieces/bn.svg" alt="" /> Knight (level 5): jumps in L-shapes</li>
+                <li><img src="./pieces/bb.svg" alt="" /> Bishop (level 12): zig-zags</li>
+                <li><img src="./pieces/br.svg" alt="" /> Rook (level 20): takes 2 hits</li>
+                <li><img src="./pieces/bq.svg" alt="" /> Queen (every 10th level): takes 3 hits, costs 2 hearts</li>
+              </ul>
+            </section>
+          </div>
         </div>
       </div>
       <p class="hint">
         Mouse or finger: aim, hold, release. Slide the rook with A and D, the arrow keys, or the Slide buttons. Keyboard: hold Space to
         draw. P pauses, M turns sound on or off, F is full screen.<br />
+        Shop: every piece you down earns its points in gold. Click an item (or press 1 to 8); walls, guards, towers and bombs then go
+        where you click on the board (Esc or right-click cancels). B pauses the storm while you shop and place. Each purchase makes the
+        next of the same kind dearer. Walls block pieces until they've been pushed on 4 times; towers shoot on their own.<br />
         A new level comes every 4.8 seconds you survive. Every 10th level brings a queen and gives back a heart (up to 8). Armored pieces
         show their hits left as dots.<br />
         Hits in a row build a streak: ×2 points from 5, ×3 from 10, ×4 from 20. A miss or a breach resets it.<br />
         From level 20 the board shakes, from 30 the squares change color, from 40 wind pushes your arrows, from 55 the board flashes, and
-        from 70 the lights go out now and then. After level 100 the storm closes in faster and faster.
+        from 70 the lights go out now and then. The storm keeps getting a little faster all the way to level 375 (about half an hour), and
+        faster still after that.
       </p>
     </main>
   </body>
