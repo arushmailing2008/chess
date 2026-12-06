@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Archery: Long Siege</title>
-    <script type="module" crossorigin src="./assets/siege-BQjIBRyB.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-CE0JJsWe.js">
+    <script type="module" crossorigin src="./assets/siege-E5pt_FFv.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-BevOwceN.js">
     <link rel="modulepreload" crossorigin href="./assets/boardResize-DHHpjsQC.js">
-    <link rel="modulepreload" crossorigin href="./assets/boardTheme-CULUgCXm.js">
+    <link rel="modulepreload" crossorigin href="./assets/boardTheme-BragVDHS.js">
     <link rel="modulepreload" crossorigin href="./assets/synth-CnKmyjlG.js">
     <link rel="modulepreload" crossorigin href="./assets/archerySounds-Cp3zyyDT.js">
     <link rel="modulepreload" crossorigin href="./assets/fullscreen-CER4FTKs.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-CwJfo-Hr.css">
+    <link rel="stylesheet" crossorigin href="./assets/theme-B2R8rVMi.css">
   </head>
   <body>
     <main class="app archery-page siege-page">
@@ -22,7 +22,7 @@
       </header>
       <p class="variant-rules">
         A bigger castle and a much longer siege. Slide your rook along the wall, hold to draw and let go to shoot. Every piece you down
-        earns gold for walls, guards, archer towers and more. Every few seconds you hold out is a new level: how far can you get?
+        earns gold for walls, traps, three kinds of tower (and their upgrades), a better bow and spells. Every few seconds you hold out is a new level: how far can you get?
       </p>
       <div id="siege-stage" class="archery-stage">
         <div class="archery-hud" aria-live="polite">
@@ -64,6 +64,7 @@
           <div class="siege-side">
             <section class="siege-shop" aria-label="Shop">
               <h2>Shop</h2>
+              <div id="siege-shop-tabs" class="siege-shop-tabs" role="tablist" aria-label="Shop sections"></div>
               <p id="siege-shop-hint" class="siege-shop-hint" aria-live="polite"></p>
               <div id="siege-shop-list" class="siege-shop-list"></div>
             </section>
@@ -86,15 +87,16 @@
       <p class="hint">
         Mouse or finger: aim, hold, release. Slide the rook with A and D, the arrow keys, or the Slide buttons. Keyboard: hold Space to
         draw. P pauses, M turns sound on or off, F is full screen.<br />
-        Shop: every piece you down earns its points in gold. Click an item (or press 1 to 8); walls, guards, towers and bombs then go
-        where you click on the board (Esc or right-click cancels). B pauses the storm while you shop and place. Each purchase makes the
-        next of the same kind dearer. Walls block pieces until they've been pushed on 4 times; towers shoot on their own.<br />
+        Shop: every piece you down earns its points in gold. It has four tabs (Defense, Towers, Attack, Magic): click a tab or press Q
+        and E to switch, then click an item or press its number. Walls, traps, towers and bombs then go where you click on the board;
+        to upgrade a tower, pick "Upgrade a tower" and click the tower (Esc or right-click cancels). B pauses the storm while you shop
+        and place. Each purchase makes the next of the same kind dearer, and some upgrades have a limit.<br />
         A new level comes every 4.8 seconds you survive. Every 10th level brings a queen and gives back a heart (up to 8). Armored pieces
         show their hits left as dots.<br />
         Hits in a row build a streak: ×2 points from 5, ×3 from 10, ×4 from 20. A miss or a breach resets it.<br />
         From level 20 the board shakes, from 30 the squares change color, from 40 wind pushes your arrows, from 55 the board flashes, and
         from 70 the lights go out now and then. The storm keeps getting a little faster all the way to level 375 (about half an hour), and
-        faster still after that.
+        faster still after that. From level 400 every piece is elite and takes an extra hit, and one more every 50 levels.
       </p>
     </main>
   </body>
