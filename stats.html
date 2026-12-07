@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" class="analysis-root">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Opening Stats</title>
+    <script type="module" crossorigin src="./assets/stats-B87S8foq.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-BdxQ65Iy.js">
+    <link rel="modulepreload" crossorigin href="./assets/game-DkCgz7n2.js">
+    <link rel="modulepreload" crossorigin href="./assets/openingStats-hS3pcA_X.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-pY0C06Se.css">
+  </head>
+  <body>
+    <main class="app stats-page">
+      <header class="page-header">
+        <a class="button-link" href="./">← Play a game</a>
+        <h1>Opening Stats</h1>
+        <a class="button-link" href="puzzles.html">Puzzles</a>
+      </header>
+      <p id="stats-summary" class="status"></p>
+
+      <section id="stats-empty" class="panel stats-panel" hidden>
+        <h2 class="panel-heading">No games yet</h2>
+        <p>
+          Play against the computer in standard chess. Every finished game (checkmate, resignation, time or a draw)
+          is counted here under its opening, so you can see which openings you win with and which you lose with.
+        </p>
+        <div class="tool-buttons">
+          <a class="button-link" href="./">Play the computer</a>
+        </div>
+      </section>
+
+      <p id="stats-weakest" class="panel stats-weakest" hidden></p>
+
+      <div id="stats-tables" class="stats-tables" hidden>
+        <section class="panel stats-panel" aria-labelledby="as-white-heading">
+          <h2 id="as-white-heading" class="panel-heading">As White</h2>
+          <ol id="rows-w" class="stats-rows"></ol>
+          <p id="empty-w" class="empty-message">No games as White yet.</p>
+        </section>
+        <section class="panel stats-panel" aria-labelledby="as-black-heading">
+          <h2 id="as-black-heading" class="panel-heading">As Black</h2>
+          <ol id="rows-b" class="stats-rows"></ol>
+          <p id="empty-b" class="empty-message">No games as Black yet.</p>
+        </section>
+      </div>
+
+      <p class="hint">
+        Counts finished standard games against the computer, kept in this browser. Click an opening to see its
+        variations. <button id="stats-clear" type="button" hidden>Clear stats</button>
+      </p>
+    </main>
+  </body>
+</html>
