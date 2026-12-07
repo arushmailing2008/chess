@@ -4,15 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Analysis Board</title>
-    <script type="module" crossorigin src="./assets/analysis-ok2cdf1W.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-C6KKgsU5.js">
+    <script type="module" crossorigin src="./assets/analysis-BMSZup3S.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-DvHF07Ad.js">
     <link rel="modulepreload" crossorigin href="./assets/game-DkCgz7n2.js">
-    <link rel="modulepreload" crossorigin href="./assets/board-Cmdsf05b.js">
+    <link rel="modulepreload" crossorigin href="./assets/board-BHe-YggG.js">
     <link rel="modulepreload" crossorigin href="./assets/boardResize-DHHpjsQC.js">
-    <link rel="modulepreload" crossorigin href="./assets/boardTheme-FKpRAKZZ.js">
-    <link rel="modulepreload" crossorigin href="./assets/moveList-Cj8FOovU.js">
-    <link rel="modulepreload" crossorigin href="./assets/enginePanel-CwGnxmEG.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-B7aIHM-a.css">
+    <link rel="modulepreload" crossorigin href="./assets/boardTheme-DTSNreUl.js">
+    <link rel="modulepreload" crossorigin href="./assets/moveList-CEYovean.js">
+    <link rel="modulepreload" crossorigin href="./assets/enginePanel--srs96tF.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-DOz-cX97.css">
   </head>
   <body>
     <main class="app analysis-page">
@@ -47,6 +47,29 @@
               </span>
             </div>
             <ol id="engine-lines" class="engine-lines"></ol>
+          </section>
+
+          <section class="panel review-panel" aria-label="Game review">
+            <div class="review-header">
+              <button id="review-start" type="button" class="primary" title="Stockfish grades every move of the game">Review game</button>
+              <span id="review-status" class="engine-status" aria-live="polite"></span>
+            </div>
+            <table id="review-summary" class="review-summary" hidden>
+              <thead>
+                <tr><th></th><th scope="col">White</th><th scope="col">Black</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Accuracy</th><td data-stat="accuracy-w"></td><td data-stat="accuracy-b"></td></tr>
+                <tr><th scope="row"><span data-symbol="?!">?!</span> Inaccuracies</th><td data-stat="inaccuracies-w"></td><td data-stat="inaccuracies-b"></td></tr>
+                <tr><th scope="row"><span data-symbol="?">?</span> Mistakes</th><td data-stat="mistakes-w"></td><td data-stat="mistakes-b"></td></tr>
+                <tr><th scope="row"><span data-symbol="??">??</span> Blunders</th><td data-stat="blunders-w"></td><td data-stat="blunders-b"></td></tr>
+              </tbody>
+            </table>
+            <p id="review-move" class="review-move" aria-live="polite" hidden></p>
+            <div id="review-nav" class="tool-buttons" hidden>
+              <button id="review-prev" type="button">◀ Previous mistake</button>
+              <button id="review-next" type="button">Next mistake ▶</button>
+            </div>
           </section>
 
           <section class="panel moves-panel" aria-label="Moves">
