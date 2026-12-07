@@ -4,22 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Analysis Board</title>
-    <script type="module" crossorigin src="./assets/analysis-BMSZup3S.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-DvHF07Ad.js">
+    <script type="module" crossorigin src="./assets/analysis-C8daC2tU.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-g23ykRl5.js">
     <link rel="modulepreload" crossorigin href="./assets/game-DkCgz7n2.js">
     <link rel="modulepreload" crossorigin href="./assets/board-BHe-YggG.js">
     <link rel="modulepreload" crossorigin href="./assets/boardResize-DHHpjsQC.js">
-    <link rel="modulepreload" crossorigin href="./assets/boardTheme-DTSNreUl.js">
-    <link rel="modulepreload" crossorigin href="./assets/moveList-CEYovean.js">
-    <link rel="modulepreload" crossorigin href="./assets/enginePanel--srs96tF.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-DOz-cX97.css">
+    <link rel="modulepreload" crossorigin href="./assets/boardTheme-Dw0Mi9nv.js">
+    <link rel="modulepreload" crossorigin href="./assets/engine-BYoqSwUx.js">
+    <link rel="modulepreload" crossorigin href="./assets/moveList-DDycQDr7.js">
+    <link rel="modulepreload" crossorigin href="./assets/enginePanel-DBfOl4v4.js">
+    <link rel="modulepreload" crossorigin href="./assets/reviewEngine-DRVwKRy-.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-CeHJmEVx.css">
   </head>
   <body>
     <main class="app analysis-page">
       <header class="page-header">
         <a class="button-link" href="./">← Play a game</a>
         <h1>Analysis Board</h1>
-        <a class="button-link" href="study.html">Studies</a>
+        <span class="header-links">
+          <a class="button-link" href="puzzles.html">Puzzles</a>
+          <a class="button-link" href="study.html">Studies</a>
+        </span>
       </header>
       <p id="status" class="status" aria-live="polite"></p>
       <div class="analysis-layout">
@@ -66,6 +71,7 @@
               </tbody>
             </table>
             <p id="review-move" class="review-move" aria-live="polite" hidden></p>
+            <p id="review-puzzles" class="review-puzzles" aria-live="polite" hidden></p>
             <div id="review-nav" class="tool-buttons" hidden>
               <button id="review-prev" type="button">◀ Previous mistake</button>
               <button id="review-next" type="button">Next mistake ▶</button>

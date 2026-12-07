@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" class="analysis-root">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Puzzles</title>
+    <script type="module" crossorigin src="./assets/puzzles-ByfCSiBR.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-g23ykRl5.js">
+    <link rel="modulepreload" crossorigin href="./assets/game-DkCgz7n2.js">
+    <link rel="modulepreload" crossorigin href="./assets/board-BHe-YggG.js">
+    <link rel="modulepreload" crossorigin href="./assets/boardResize-DHHpjsQC.js">
+    <link rel="modulepreload" crossorigin href="./assets/boardTheme-Dw0Mi9nv.js">
+    <link rel="modulepreload" crossorigin href="./assets/engine-BYoqSwUx.js">
+    <link rel="modulepreload" crossorigin href="./assets/reviewEngine-DRVwKRy-.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-CeHJmEVx.css">
+  </head>
+  <body>
+    <main class="app analysis-page puzzles-page">
+      <header class="page-header">
+        <a class="button-link" href="./">← Play a game</a>
+        <h1>Puzzles</h1>
+        <a class="button-link" href="analysis.html">Analysis board</a>
+      </header>
+      <p id="status" class="status" aria-live="polite"></p>
+      <div class="analysis-layout">
+        <div class="board-column">
+          <div id="board-container" class="board-container"></div>
+        </div>
+
+        <aside class="side-panel">
+          <section id="empty-panel" class="panel" aria-label="No puzzles yet" hidden>
+            <h2 class="panel-heading">No puzzles yet</h2>
+            <p>
+              Puzzles come from your own games. Finish a game, press <strong>⭐ Review this game</strong>, and every
+              mistake (?) and blunder (??) in it becomes a puzzle here: find the move you should have played.
+            </p>
+            <div class="tool-buttons">
+              <a class="button-link" href="./">Play a game</a>
+              <a class="button-link" href="analysis.html">Review a game</a>
+            </div>
+          </section>
+
+          <section id="puzzle-panel" class="panel puzzle-panel" aria-label="Puzzle" hidden>
+            <p id="puzzle-prompt" class="puzzle-prompt"></p>
+            <p id="puzzle-feedback" class="puzzle-feedback" aria-live="polite" hidden></p>
+            <p id="puzzle-line" class="puzzle-line" hidden></p>
+            <div class="tool-buttons">
+              <button id="puzzle-retry" type="button" hidden>Try again</button>
+              <button id="puzzle-solution" type="button" hidden>Show solution</button>
+              <button id="puzzle-next" type="button" class="primary" hidden>Next puzzle ▶</button>
+            </div>
+          </section>
+
+          <section id="list-panel" class="panel puzzle-list-panel" aria-label="All puzzles" hidden>
+            <h2 class="panel-heading">Your puzzles</h2>
+            <p id="puzzle-counts" class="puzzle-counts"></p>
+            <ol id="puzzle-list" class="puzzle-list"></ol>
+            <div class="tool-buttons">
+              <button id="puzzle-clear" type="button">Delete all puzzles</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <p class="hint">
+        Move a piece to answer. Puzzles you miss come back first next time. Right-click or right-drag to mark squares
+        and draw arrows.
+      </p>
+    </main>
+  </body>
+</html>
