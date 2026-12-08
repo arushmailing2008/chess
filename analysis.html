@@ -4,17 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Analysis Board</title>
-    <script type="module" crossorigin src="./assets/analysis-DkDTOZ3W.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-BdxQ65Iy.js">
-    <link rel="modulepreload" crossorigin href="./assets/game-DkCgz7n2.js">
-    <link rel="modulepreload" crossorigin href="./assets/board-BHe-YggG.js">
+    <script type="module" crossorigin src="./assets/analysis-BEI3k4zk.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-Cr1YbScu.js">
+    <link rel="modulepreload" crossorigin href="./assets/game-DogtUMv5.js">
+    <link rel="modulepreload" crossorigin href="./assets/board-B5U-XAH8.js">
     <link rel="modulepreload" crossorigin href="./assets/boardResize-DHHpjsQC.js">
-    <link rel="modulepreload" crossorigin href="./assets/boardTheme-ju5mBCo0.js">
-    <link rel="modulepreload" crossorigin href="./assets/engine-BYoqSwUx.js">
-    <link rel="modulepreload" crossorigin href="./assets/openings-fUFx2sLI.js">
-    <link rel="modulepreload" crossorigin href="./assets/enginePanel-Dal3WE8l.js">
-    <link rel="modulepreload" crossorigin href="./assets/reviewEngine-DRVwKRy-.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-pY0C06Se.css">
+    <link rel="modulepreload" crossorigin href="./assets/boardTheme-6lFn3Gx7.js">
+    <link rel="modulepreload" crossorigin href="./assets/engine-DWr9o4j_.js">
+    <link rel="modulepreload" crossorigin href="./assets/openings-osqTeQMu.js">
+    <link rel="modulepreload" crossorigin href="./assets/studyMoveList-BmOmJsw2.js">
+    <link rel="modulepreload" crossorigin href="./assets/reviewEngine-DHxszr_v.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-BpjttCDi.css">
   </head>
   <body>
     <main class="app analysis-page">
@@ -100,6 +100,7 @@
               <button id="copy-fen" type="button">Copy FEN</button>
               <button id="copy-pgn" type="button">Copy PGN</button>
               <button id="reset" type="button">Start position</button>
+              <button id="set-up-position" type="button" title="Place pieces anywhere, starting from the position shown">Set up position</button>
             </div>
             <label class="load-label" for="load-input">Load a position (FEN) or game (PGN)</label>
             <textarea id="load-input" rows="3" spellcheck="false" placeholder="Paste a FEN or PGN here"></textarea>
@@ -111,7 +112,9 @@
         </aside>
       </div>
       <p class="hint">
-        Move pieces for both sides. Use ← and → to step through moves, or click a move in the list.<br />
+        Move pieces for both sides. Use ← and → to step through moves, or click a move in the list. Step back and
+        play a different move to try a side variation; the old moves are kept. Right-click a move to make it the main
+        line or delete it.<br />
         Click a move in an engine line to play the line up to that move. Right-click or right-drag to mark squares and draw arrows.
       </p>
     </main>

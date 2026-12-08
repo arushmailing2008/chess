@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" class="analysis-root">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Set Up a Position</title>
+    <script type="module" crossorigin src="./assets/editor-D7K4mSD5.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-Cr1YbScu.js">
+    <link rel="modulepreload" crossorigin href="./assets/game-DogtUMv5.js">
+    <link rel="modulepreload" crossorigin href="./assets/board-B5U-XAH8.js">
+    <link rel="modulepreload" crossorigin href="./assets/boardResize-DHHpjsQC.js">
+    <link rel="modulepreload" crossorigin href="./assets/boardTheme-6lFn3Gx7.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-BpjttCDi.css">
+  </head>
+  <body>
+    <main class="app analysis-page editor-page">
+      <header class="page-header">
+        <a class="button-link" href="./">← Play a game</a>
+        <h1>Set Up a Position</h1>
+        <a class="button-link" href="analysis.html">Analysis board</a>
+      </header>
+      <p id="editor-status" class="status" aria-live="polite"></p>
+      <div class="analysis-layout">
+        <div id="editor-board" class="board-container"></div>
+
+        <aside class="side-panel">
+          <section class="panel" aria-labelledby="pieces-heading">
+            <h2 id="pieces-heading" class="panel-heading">Pieces</h2>
+            <div id="editor-palette" class="editor-palette" role="toolbar" aria-label="Piece to place"></div>
+            <div class="tool-buttons">
+              <button id="editor-start" type="button">Starting position</button>
+              <button id="editor-clear" type="button">Clear board</button>
+              <button id="editor-flip" type="button" title="Flip board (F)">Flip</button>
+            </div>
+          </section>
+
+          <section class="panel editor-options" aria-label="Position options">
+            <fieldset>
+              <legend>To move</legend>
+              <label><input type="radio" name="editor-turn" value="w" /> White</label>
+              <label><input type="radio" name="editor-turn" value="b" /> Black</label>
+            </fieldset>
+            <fieldset id="editor-castling">
+              <legend>Castling allowed</legend>
+              <label><input type="checkbox" value="K" /> White O-O</label>
+              <label><input type="checkbox" value="Q" /> White O-O-O</label>
+              <label><input type="checkbox" value="k" /> Black O-O</label>
+              <label><input type="checkbox" value="q" /> Black O-O-O</label>
+            </fieldset>
+            <label class="fen-row">
+              FEN
+              <input id="editor-fen" type="text" spellcheck="false" title="Paste a FEN here to load it" />
+            </label>
+          </section>
+
+          <section class="panel" aria-label="Use this position">
+            <div class="tool-buttons">
+              <a id="editor-analyze" class="button-link primary-link" href="analysis.html">Analyze this position</a>
+            </div>
+            <div class="tool-buttons editor-play-row">
+              <label>
+                You play
+                <select id="editor-you">
+                  <option value="w">White</option>
+                  <option value="b">Black</option>
+                </select>
+              </label>
+              <a id="editor-play" class="button-link" href="./">Play the computer from here</a>
+            </div>
+            <p id="editor-problem" class="panel-message error" aria-live="polite"></p>
+          </section>
+        </aside>
+      </div>
+      <p class="hint">
+        Pick a piece, then click squares to place it; click it again to take it off. Drag pieces to move them, or drag
+        one off the board to remove it. Right-click a square to empty it.
+      </p>
+    </main>
+  </body>
+</html>

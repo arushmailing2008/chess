@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Opening Stats</title>
-    <script type="module" crossorigin src="./assets/stats-B87S8foq.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-BdxQ65Iy.js">
-    <link rel="modulepreload" crossorigin href="./assets/game-DkCgz7n2.js">
-    <link rel="modulepreload" crossorigin href="./assets/openingStats-hS3pcA_X.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-pY0C06Se.css">
+    <script type="module" crossorigin src="./assets/stats-CEuOknK9.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-Cr1YbScu.js">
+    <link rel="modulepreload" crossorigin href="./assets/game-DogtUMv5.js">
+    <link rel="modulepreload" crossorigin href="./assets/openingStats-Dc-mpjYI.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-BpjttCDi.css">
   </head>
   <body>
     <main class="app stats-page">
@@ -17,7 +17,23 @@
         <h1>Opening Stats</h1>
         <a class="button-link" href="puzzles.html">Puzzles</a>
       </header>
-      <p id="stats-summary" class="status"></p>
+      <div id="stats-controls" class="stats-controls" hidden>
+        <label>
+          Computer level
+          <select id="stats-level"></select>
+        </label>
+        <p id="stats-summary" class="status"></p>
+      </div>
+
+      <section id="stats-form" class="panel stats-form" aria-labelledby="form-heading" hidden>
+        <h2 id="form-heading" class="panel-heading">Recent form</h2>
+        <ol id="form-strip" class="form-strip"></ol>
+        <p class="form-caption">Your last games, oldest on the left and newest on the right. Hover a square for the game.</p>
+      </section>
+
+      <section id="stats-level-empty" class="panel stats-panel" hidden>
+        <p id="stats-level-empty-text"></p>
+      </section>
 
       <section id="stats-empty" class="panel stats-panel" hidden>
         <h2 class="panel-heading">No games yet</h2>
@@ -47,7 +63,8 @@
 
       <p class="hint">
         Counts finished standard games against the computer, kept in this browser. Click an opening to see its
-        variations. <button id="stats-clear" type="button" hidden>Clear stats</button>
+        variations; the small squares are its last few games. Games from before levels were recorded only count under
+        All levels. <button id="stats-clear" type="button" hidden>Clear stats</button>
       </p>
     </main>
   </body>
