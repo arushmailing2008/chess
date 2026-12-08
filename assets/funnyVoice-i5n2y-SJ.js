@@ -1,1 +1,0 @@
-import{i as e}from"./synth-CnKmyjlG.js";var t=2,n=1.3;function r(r){if(!e()||typeof speechSynthesis>`u`||speechSynthesis.speaking)return;let i=new SpeechSynthesisUtterance(r);i.pitch=t,i.rate=n,speechSynthesis.speak(i)}export{r as t};
