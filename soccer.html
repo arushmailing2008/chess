@@ -4,16 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chess Kickoff</title>
-    <script type="module" crossorigin src="./assets/soccer-BO5H1JyJ.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-Cr1YbScu.js">
+    <script type="module" crossorigin src="./assets/soccer-CQa50AEV.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-DMsIoJ_i.js">
     <link rel="modulepreload" crossorigin href="./assets/game-DogtUMv5.js">
     <link rel="modulepreload" crossorigin href="./assets/clock-C04tnyV9.js">
     <link rel="modulepreload" crossorigin href="./assets/prompt-BEpEtU9b.js">
-    <link rel="modulepreload" crossorigin href="./assets/fullscreen-CER4FTKs.js">
     <link rel="modulepreload" crossorigin href="./assets/synth-CnKmyjlG.js">
+    <link rel="modulepreload" crossorigin href="./assets/fullscreen-CER4FTKs.js">
+    <link rel="modulepreload" crossorigin href="./assets/funnyVoice-i5n2y-SJ.js">
     <link rel="modulepreload" crossorigin href="./assets/poolSounds-BZJane1h.js">
-    <link rel="modulepreload" crossorigin href="./assets/kickoffField-BFEQmuC3.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-BpjttCDi.css">
+    <link rel="modulepreload" crossorigin href="./assets/kickoffField-DkkZ3ii_.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-BmOtOebb.css">
   </head>
   <body>
     <main class="app soccer-page">
@@ -61,10 +62,14 @@
         <div id="soccer-field" class="soccer-field">
           <canvas id="soccer-canvas" aria-label="Soccer field: drag back from one of your pieces and let go to flick it"></canvas>
           <button id="soccer-play" class="soccer-play" type="button">▶ Play full screen</button>
+          <div id="soccer-red-card" class="soccer-red-card" aria-live="assertive" hidden>
+            <span class="soccer-red-card-face">FULL SCREEN<br />OR NOTHING!</span>
+          </div>
         </div>
         <p class="soccer-rotate-hint">Turn your phone sideways for a bigger field.</p>
       </div>
       <p class="hint">
+        Kickoff is played in full screen: press ▶ Play full screen (the clocks wait until you do).<br />
         Press on one of your pieces, pull back away from where you want it to go, and let go. The farther you
         pull, the harder the flick, and the longer the arrow. The queen hits hardest; the king is the weakest.<br />
         A kickoff that goes into a goal (either one) doesn't count: it's a foul that costs the kicking side 30 seconds
@@ -73,6 +78,6 @@
         You have 10 seconds for each move (the countdown is at the top of the field), or the turn passes. With a clock,
         your time only runs while it's your turn to aim; each flick adds the increment, and running out loses.
       </p>
-    </main>
+    </main>
   </body>
 </html>
