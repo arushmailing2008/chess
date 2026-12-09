@@ -1,0 +1,1 @@
+import{i as e}from"./synth-CnKmyjlG.js";var t=null;function n(n,r=Math.random){if(!e()||n.length===0||typeof Audio>`u`||t&&!t.ended&&!t.paused)return;let i=n[Math.min(n.length-1,Math.floor(r()*n.length))];t=new Audio(`./sounds/${i}`),t.play().catch(()=>void 0)}export{n as t};
