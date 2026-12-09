@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chess Kickoff</title>
-    <script type="module" crossorigin src="./assets/soccer-aqfxWVjO.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-596uP8wv.js">
+    <script type="module" crossorigin src="./assets/soccer-D2dezM50.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-fndbvq_m.js">
     <link rel="modulepreload" crossorigin href="./assets/game-DogtUMv5.js">
     <link rel="modulepreload" crossorigin href="./assets/clock-C04tnyV9.js">
     <link rel="modulepreload" crossorigin href="./assets/prompt-BEpEtU9b.js">
@@ -13,13 +13,15 @@
     <link rel="modulepreload" crossorigin href="./assets/fullscreen-CER4FTKs.js">
     <link rel="modulepreload" crossorigin href="./assets/funnyVoice-NJ5M3DkL.js">
     <link rel="modulepreload" crossorigin href="./assets/poolSounds-BZJane1h.js">
-    <link rel="modulepreload" crossorigin href="./assets/kickoffField-Chf4nrSd.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-Bh4PK_co.css">
+    <link rel="modulepreload" crossorigin href="./assets/kickoffField-C8GCs8I5.js">
+    <link rel="modulepreload" crossorigin href="./assets/penaltyView-XhFNQJR8.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-2NrEbdVE.css">
   </head>
   <body>
     <main class="app soccer-page">
       <header class="page-header">
         <a class="button-link" href="./">← Play chess</a>
+        <a class="button-link" href="penalties.html">Penalty Shootout</a>
         <h1>Chess Kickoff</h1>
       </header>
       <p class="variant-rules">
@@ -58,6 +60,7 @@
           ></span>
           <span id="soccer-status" class="soccer-status" aria-live="polite"></span>
           <span id="soccer-dice" class="soccer-dice" role="img" hidden></span>
+          <span id="soccer-match-timer" class="soccer-match-timer" role="timer" aria-label="Match time left" hidden></span>
           <span id="soccer-side-b" class="soccer-side"
             >Black <strong id="soccer-score-b">0</strong> <span id="soccer-clock-b" class="soccer-clock"></span
           ></span>
@@ -84,7 +87,11 @@
         your time only runs while it's your turn to aim; each flick adds the increment, and running out loses.<br />
         On the Dice field, five dice decide your pieces: die 1 is both sides' first piece, die 2 the second, and so on.
         They roll at the start and again after every second flick (once White and once Black have shot), and every piece
-        turns into what its die shows, right where it stands.
+        turns into what its die shows, right where it stands.<br />
+        The Big field plays like real football: 5 minutes on the match clock (it starts with the first flick), and more
+        goals at the end wins. A draw goes to a penalty shootout: each side sends up its queen, rook, bishop, knight and
+        pawn in turn, with the other side's king in goal. The kicker aims while the keeper looks away, then the keeper
+        guesses a side; guess right and it's saved. Five kicks each, then sudden death.
       </p>
     </main>
   </body>

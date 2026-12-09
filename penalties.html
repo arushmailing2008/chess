@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Penalty Shootout</title>
+    <script type="module" crossorigin src="./assets/penalties-v6wHASGx.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-fndbvq_m.js">
+    <link rel="modulepreload" crossorigin href="./assets/prompt-BEpEtU9b.js">
+    <link rel="modulepreload" crossorigin href="./assets/synth-CnKmyjlG.js">
+    <link rel="modulepreload" crossorigin href="./assets/poolSounds-BZJane1h.js">
+    <link rel="modulepreload" crossorigin href="./assets/kickoffField-C8GCs8I5.js">
+    <link rel="modulepreload" crossorigin href="./assets/penaltyView-XhFNQJR8.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-2NrEbdVE.css">
+  </head>
+  <body>
+    <main class="app penalties-page">
+      <header class="page-header">
+        <a class="button-link" href="./">← Play chess</a>
+        <a class="button-link" href="soccer.html">Kickoff</a>
+        <h1>Penalty Shootout</h1>
+      </header>
+      <p class="variant-rules">
+        Two players, one device. Each side sends up its queen, rook, bishop, knight and pawn in turn, and the other side's king keeps goal.
+      </p>
+      <div class="penalties-toolbar">
+        <button id="penalties-new" type="button">New shootout</button>
+      </div>
+      <div id="penalties-stage" class="penalties-stage"></div>
+      <p class="hint">
+        The kicker picks a taker and clicks where in the goal to shoot, while the keeper looks away. Then the keeper dives left, stays or
+        dives right (as seen on screen): guess the right side and it's saved, anything else is a goal.<br />
+        Five kicks each, White first; it ends as soon as one side can't catch up. Level after five each, it's sudden death, a round at a
+        time. Every taker kicks once before any of them kicks again.
+      </p>
+    </main>
+  </body>
+</html>
