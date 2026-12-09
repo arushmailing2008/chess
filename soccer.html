@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chess Kickoff</title>
-    <script type="module" crossorigin src="./assets/soccer-W5o7Q4SA.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/theme-DlOwUvDB.js">
+    <script type="module" crossorigin src="./assets/soccer-aqfxWVjO.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/theme-596uP8wv.js">
     <link rel="modulepreload" crossorigin href="./assets/game-DogtUMv5.js">
     <link rel="modulepreload" crossorigin href="./assets/clock-C04tnyV9.js">
     <link rel="modulepreload" crossorigin href="./assets/prompt-BEpEtU9b.js">
@@ -13,8 +13,8 @@
     <link rel="modulepreload" crossorigin href="./assets/fullscreen-CER4FTKs.js">
     <link rel="modulepreload" crossorigin href="./assets/funnyVoice-NJ5M3DkL.js">
     <link rel="modulepreload" crossorigin href="./assets/poolSounds-BZJane1h.js">
-    <link rel="modulepreload" crossorigin href="./assets/kickoffField-CeZ_X606.js">
-    <link rel="stylesheet" crossorigin href="./assets/theme-CRo7OT5d.css">
+    <link rel="modulepreload" crossorigin href="./assets/kickoffField-Chf4nrSd.js">
+    <link rel="stylesheet" crossorigin href="./assets/theme-Bh4PK_co.css">
   </head>
   <body>
     <main class="app soccer-page">
@@ -57,6 +57,7 @@
             >White <strong id="soccer-score-w">0</strong> <span id="soccer-clock-w" class="soccer-clock"></span
           ></span>
           <span id="soccer-status" class="soccer-status" aria-live="polite"></span>
+          <span id="soccer-dice" class="soccer-dice" role="img" hidden></span>
           <span id="soccer-side-b" class="soccer-side"
             >Black <strong id="soccer-score-b">0</strong> <span id="soccer-clock-b" class="soccer-clock"></span
           ></span>
@@ -80,7 +81,10 @@
         (or the match, with 30 seconds or less left), and the other side kicks off. Your turn ends when everything
         stops moving.<br />
         You have 10 seconds for each move (the countdown is at the top of the field), or the turn passes. With a clock,
-        your time only runs while it's your turn to aim; each flick adds the increment, and running out loses.
+        your time only runs while it's your turn to aim; each flick adds the increment, and running out loses.<br />
+        On the Dice field, five dice decide your pieces: die 1 is both sides' first piece, die 2 the second, and so on.
+        They roll at the start and again after every second flick (once White and once Black have shot), and every piece
+        turns into what its die shows, right where it stands.
       </p>
     </main>
   </body>
